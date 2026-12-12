@@ -1,26 +1,206 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #182b3a;
+  --color-muted: #6d7e89;
+  --color-canvas: #f3f6f7;
+  --color-paper: #ffffff;
+  --color-brand: #167d79;
+  --color-brand-dark: #116864;
+  --color-line: #e5ebed;
+  --color-soft: #edf5f4;
+  --font-sans: "Geist", "Geist Fallback", sans-serif;
+  --radius-panel: 1.125rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    min-width: 320px;
+    background: var(--color-canvas);
+  }
+  body {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .inventory-page {
+    @apply min-h-screen bg-canvas px-6 text-ink md:px-12 lg:px-20;
+  }
+  .site-header {
+    @apply mx-auto flex h-20 max-w-7xl items-center justify-between border-b border-line;
+  }
+  .brand {
+    @apply inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight;
+  }
+  .brand-mark {
+    @apply flex size-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white;
+  }
+  .signin-link {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-brand;
+  }
+  .hero {
+    @apply mx-auto flex max-w-7xl flex-col items-center gap-14 py-16 md:py-24 lg:flex-row lg:gap-16 lg:py-28;
+  }
+  .hero-copy {
+    @apply w-full max-w-xl shrink-0 lg:w-[46%];
+  }
+  .eyebrow {
+    @apply mb-6 flex items-center gap-2 text-xs font-semibold tracking-[0.15em] text-brand;
+  }
+  .eyebrow-dot {
+    @apply size-2 rounded-full bg-brand;
+  }
+  .hero-copy h1 {
+    @apply mb-6 text-balance text-4xl font-semibold leading-[1.12] tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem];
+  }
+  .hero-copy h1 span {
+    @apply text-brand;
+  }
+  .hero-description {
+    @apply max-w-lg text-base leading-relaxed text-muted sm:text-lg;
+  }
+  .hero-actions {
+    @apply mt-8 flex flex-wrap items-center gap-3;
+  }
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg px-5 text-sm font-semibold transition-colors;
+  }
+  .button-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .button-secondary {
+    @apply border border-line bg-paper text-ink hover:border-brand hover:text-brand;
+  }
+  .quiet-note {
+    @apply mt-6 text-sm text-muted;
+  }
+  .preview-frame {
+    @apply w-full max-w-2xl overflow-hidden rounded-panel border border-line bg-paper shadow-[0_24px_70px_-42px_rgba(24,43,58,0.35)] lg:w-[54%];
+  }
+  .preview-topbar {
+    @apply flex h-14 items-center justify-between border-b border-line px-5;
+  }
+  .preview-brand {
+    @apply flex items-center gap-2 text-xs font-semibold;
+  }
+  .preview-brand-mark {
+    @apply flex size-6 items-center justify-center rounded-md bg-brand text-[10px] font-bold text-white;
+  }
+  .preview-avatar {
+    @apply flex size-7 items-center justify-center rounded-full bg-soft text-[10px] font-semibold text-brand;
+  }
+  .preview-content {
+    @apply p-5 sm:p-7;
+  }
+  .preview-heading {
+    @apply mb-6 flex flex-wrap items-end justify-between gap-3;
+  }
+  .preview-kicker {
+    @apply text-[10px] font-semibold tracking-[0.14em] text-muted;
+  }
+  .preview-heading h2 {
+    @apply mt-1 text-lg font-semibold tracking-tight;
+  }
+  .date-chip {
+    @apply rounded-md border border-line px-2.5 py-1.5 text-[10px] text-muted;
+  }
+  .metric-row {
+    @apply mb-5 grid grid-cols-2 gap-3;
+  }
+  .metric-card {
+    @apply flex min-h-28 flex-col rounded-lg border border-line p-4;
+  }
+  .metric-card > span {
+    @apply text-xs text-muted;
+  }
+  .metric-card strong {
+    @apply mt-2 text-2xl font-semibold tracking-tight;
+  }
+  .metric-card strong i {
+    @apply text-xs font-medium not-italic text-muted;
+  }
+  .metric-card small {
+    @apply mt-1 text-[10px] text-muted;
+  }
+  .metric-card .attention-copy {
+    @apply text-brand;
+  }
+  .stock-panel {
+    @apply overflow-hidden rounded-lg border border-line;
+  }
+  .stock-title {
+    @apply flex items-center justify-between px-4 py-3 text-xs;
+  }
+  .stock-title > span {
+    @apply text-[10px] font-medium text-brand;
+  }
+  .stock-title b {
+    @apply ml-1;
+  }
+  .stock-head,
+  .stock-line {
+    @apply grid grid-cols-[1.7fr_1fr_0.7fr] items-center gap-2;
+  }
+  .stock-head {
+    @apply border-y border-line bg-canvas px-4 py-2 text-[9px] font-semibold tracking-wider text-muted;
+  }
+  .stock-line {
+    @apply min-h-11 border-b border-line px-4 text-[10px] text-muted last:border-b-0;
+  }
+  .stock-line > span:first-child {
+    @apply flex items-center gap-2 text-ink;
+  }
+  .stock-line > b {
+    @apply text-right font-semibold text-ink;
+  }
+  .stock-line em {
+    @apply ml-1 rounded bg-soft px-1.5 py-0.5 text-[9px] font-medium not-italic text-brand;
+  }
+  .product-swatch {
+    @apply size-5 shrink-0 rounded-md;
+  }
+  .swatch-blue {
+    @apply bg-[#dce9ee];
+  }
+  .swatch-sand {
+    @apply bg-[#e9e4db];
+  }
+  .swatch-green {
+    @apply bg-[#dcebe5];
+  }
+  .preview-footer {
+    @apply mt-4 flex items-center gap-2 text-[10px] text-muted;
+  }
+  .preview-footer > span:last-child {
+    @apply ml-auto;
+  }
+  .status-dot {
+    @apply size-1.5 rounded-full bg-brand;
+  }
+  .page-footer {
+    @apply mx-auto flex max-w-7xl flex-col gap-2 border-t border-line py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between;
+  }
+}
+
+@media (max-width: 639px) {
+  .stock-head,
+  .stock-line {
+    grid-template-columns: 1.5fr 0.85fr 0.55fr;
+  }
+  .stock-head,
+  .stock-line {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
 }
