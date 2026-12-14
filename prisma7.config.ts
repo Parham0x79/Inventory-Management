@@ -2,7 +2,7 @@ import nextEnv from "@next/env";
 import { defineConfig } from "prisma/config";
 
 const { loadEnvConfig } = nextEnv;
-loadEnvConfig(process.cwd(), process.env.NODE_ENV !== "production");
+loadEnvConfig(process.cwd());
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
