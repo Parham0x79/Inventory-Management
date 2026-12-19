@@ -204,3 +204,184 @@
     padding-right: 0.75rem;
   }
 }
+
+@layer components {
+  .signin-page {
+    @apply relative flex min-h-screen flex-col items-center justify-center bg-canvas px-6 py-10 text-ink;
+  }
+  .signin-brand {
+    @apply absolute left-6 top-6 inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight sm:left-10 sm:top-8;
+  }
+  .signin-brand-mark {
+    @apply flex size-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white;
+  }
+  .signin-panel {
+    @apply w-full max-w-md rounded-2xl border border-line bg-paper px-6 py-9 shadow-[0_18px_55px_-38px_rgba(24,43,58,0.35)] sm:px-10 sm:py-11;
+  }
+  .signin-intro {
+    @apply mb-8 text-center;
+  }
+  .signin-eyebrow {
+    @apply mb-3 text-xs font-semibold tracking-[0.15em] text-brand;
+  }
+  .signin-intro h1 {
+    @apply text-balance text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+  .signin-intro > p:last-child {
+    @apply mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted;
+  }
+  .signin-providers {
+    @apply flex flex-col gap-3;
+  }
+  .signin-provider-form {
+    @apply m-0;
+  }
+  .signin-provider-button {
+    @apply flex min-h-12 w-full items-center justify-center cursor-pointer gap-3 rounded-lg border border-line
+      bg-paper px-4 text-sm font-medium text-ink transition-colors hover:border-brand hover:bg-soft 
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:bg-brand-dark/20;
+  }
+  .signin-provider-icon {
+    @apply size-5 shrink-0;
+  }
+  .signin-terms {
+    @apply mt-7 text-center text-xs leading-relaxed text-muted;
+  }
+  .signin-terms a {
+    @apply font-medium text-ink underline decoration-line underline-offset-4 hover:text-brand;
+  }
+  .signin-back-link {
+    @apply mt-8 block text-center text-sm font-medium text-muted hover:text-brand;
+  }
+  .signin-footer {
+    @apply absolute bottom-6 text-center text-xs text-muted;
+  }
+
+  .home-page {
+    @apply min-h-screen bg-canvas text-ink;
+  }
+  .home-header {
+    @apply flex min-h-18 items-center justify-between border-b border-line bg-paper px-5 sm:px-8 lg:px-12;
+  }
+  .home-brand {
+    @apply inline-flex shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight;
+  }
+  .home-brand-mark {
+    @apply flex size-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white;
+  }
+  .home-navigation {
+    @apply hidden h-full items-center gap-8 text-sm text-muted md:flex;
+  }
+  .home-navigation a {
+    @apply flex min-h-18 items-center border-b-2 border-transparent transition-colors hover:text-brand;
+  }
+  .home-navigation .home-active-nav {
+    @apply border-brand font-medium text-brand;
+  }
+  .home-account {
+    @apply flex items-center gap-3;
+  }
+  .home-account-name {
+    @apply hidden text-sm font-medium sm:inline;
+  }
+  .home-avatar {
+    @apply flex size-9 items-center justify-center rounded-full bg-soft text-xs font-semibold text-brand;
+  }
+  .home-content {
+    @apply mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-8 sm:pt-12 lg:px-12;
+  }
+  .home-welcome-row {
+    @apply flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between;
+  }
+  .home-eyebrow {
+    @apply mb-2 text-xs font-semibold tracking-[0.14em] text-muted;
+  }
+  .home-welcome-row h1 {
+    @apply text-balance text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+  .home-subtitle {
+    @apply mt-2 text-sm leading-relaxed text-muted;
+  }
+  .home-add-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:self-auto;
+  }
+  .home-add-button span {
+    @apply text-lg leading-none;
+  }
+  .home-metrics {
+    @apply mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3;
+  }
+  .home-metric {
+    @apply flex min-h-36 flex-col rounded-xl border border-line bg-paper p-5;
+  }
+  .home-metric-label {
+    @apply text-sm font-medium text-muted;
+  }
+  .home-metric strong {
+    @apply mt-3 text-3xl font-semibold tracking-tight;
+  }
+  .home-metric-note {
+    @apply mt-1 text-xs text-muted;
+  }
+  .home-inventory-section {
+    @apply mt-8 overflow-hidden rounded-xl border border-line bg-paper;
+  }
+  .home-section-heading {
+    @apply flex flex-col gap-3 border-b border-line px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6;
+  }
+  .home-section-heading h2 {
+    @apply text-base font-semibold tracking-tight;
+  }
+  .home-section-heading p {
+    @apply mt-1 text-sm text-muted;
+  }
+  .home-view-all {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-brand hover:text-brand-dark;
+  }
+  .home-table-wrap {
+    @apply overflow-x-auto;
+  }
+  .home-table {
+    @apply w-full min-w-170 border-collapse text-left text-sm;
+  }
+  .home-table th {
+    @apply bg-canvas px-6 py-3 text-xs font-semibold text-muted;
+  }
+  .home-table td {
+    @apply border-t border-line px-6 py-4 text-muted;
+  }
+  .home-table .home-item-name {
+    @apply font-medium text-ink;
+  }
+  .home-table .home-quantity {
+    @apply font-semibold text-ink;
+  }
+  .home-good-status,
+  .home-low-status {
+    @apply inline-flex rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .home-good-status {
+    @apply bg-soft text-brand;
+  }
+  .home-low-status {
+    @apply bg-canvas text-ink;
+  }
+  .home-footer {
+    @apply mt-8 border-t border-line pt-5 text-xs text-muted;
+  }
+}
+
+@media (max-width: 639px) {
+  .signin-page {
+    @apply justify-start pt-24 pb-20;
+  }
+  .signin-footer {
+    @apply bottom-5;
+  }
+  .home-header {
+    @apply min-h-16;
+  }
+  .home-content {
+    @apply pt-8;
+  }
+}
