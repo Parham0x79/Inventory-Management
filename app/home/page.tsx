@@ -33,7 +33,7 @@ export default function Homepage() {
           <span>stockroom</span>
         </a>
         <nav className="home-navigation" aria-label="Main navigation">
-          <a className="home-active-nav" href="/">
+          <a className="home-active-nav" href="/home">
             Overview
           </a>
           <a href="/inventory">Inventory</a>
