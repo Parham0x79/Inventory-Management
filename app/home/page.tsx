@@ -1,6 +1,7 @@
 import Image from "next/image";
 import styles from "./homepage.module.css";
 import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 
 const inventory = [
   {
@@ -29,7 +30,7 @@ const inventory = [
 export default async function Homepage() {
   const session = await auth();
 
-  if (!session?.user) return null;
+  if (!session?.user) redirect("/signin");
 
   const userName = session.user.name;
   const userNameChar = userName?.split(" ");
@@ -44,7 +45,7 @@ export default async function Homepage() {
           <span>stockroom</span>
         </a>
         <nav className={styles.navigation} aria-label="Main navigation">
-          <a className={styles.activeNav} href="/">
+          <a className={styles.activeNav} href="/home">
             Overview
           </a>
           <a href="/inventory">Inventory</a>
