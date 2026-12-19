@@ -1,0 +1,160 @@
+@reference "../globals.css";
+
+.page {
+  @apply min-h-screen bg-canvas text-ink;
+}
+
+.header {
+  @apply flex min-h-18 items-center justify-between border-b border-line bg-paper px-5 sm:px-8 lg:px-12;
+}
+
+.brand {
+  @apply inline-flex shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight;
+}
+
+.brandMark {
+  @apply flex size-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white;
+}
+
+.navigation {
+  @apply hidden h-full items-center gap-8 text-sm text-muted md:flex;
+}
+
+.navigation a {
+  @apply flex min-h-18 items-center border-b-2 border-transparent transition-colors hover:text-brand;
+}
+
+.navigation .activeNav {
+  @apply border-brand font-medium text-brand;
+}
+
+.account {
+  @apply flex items-center gap-3;
+}
+
+.accountName {
+  @apply hidden text-sm font-medium sm:inline;
+}
+
+.avatar {
+  @apply flex size-9 items-center justify-center rounded-full bg-soft text-xs font-semibold text-brand;
+}
+
+.content {
+  @apply mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-8 sm:pt-12 lg:px-12;
+}
+
+.welcomeRow {
+  @apply flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between;
+}
+
+.eyebrow {
+  @apply mb-2 text-xs font-semibold tracking-[0.14em] text-muted;
+}
+
+.welcomeRow h1 {
+  @apply text-balance text-2xl font-semibold tracking-tight sm:text-3xl;
+}
+
+.subtitle {
+  @apply mt-2 text-sm leading-relaxed text-muted;
+}
+
+.addButton {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:self-auto;
+}
+
+.addButton span {
+  @apply text-lg leading-none;
+}
+
+.metrics {
+  @apply mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3;
+}
+
+.metric {
+  @apply flex min-h-36 flex-col rounded-xl border border-line bg-paper p-5;
+}
+
+.metricLabel {
+  @apply text-sm font-medium text-muted;
+}
+
+.metric strong {
+  @apply mt-3 text-3xl font-semibold tracking-tight;
+}
+
+.metricNote {
+  @apply mt-1 text-xs text-muted;
+}
+
+.inventorySection {
+  @apply mt-8 overflow-hidden rounded-xl border border-line bg-paper;
+}
+
+.sectionHeading {
+  @apply flex flex-col gap-3 border-b border-line px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6;
+}
+
+.sectionHeading h2 {
+  @apply text-base font-semibold tracking-tight;
+}
+
+.sectionHeading p {
+  @apply mt-1 text-sm text-muted;
+}
+
+.viewAll {
+  @apply inline-flex items-center gap-2 text-sm font-medium text-brand hover:text-brand-dark;
+}
+
+.tableWrap {
+  @apply overflow-x-auto;
+}
+
+.table {
+  @apply w-full min-w-[680px] border-collapse text-left text-sm;
+}
+
+.table th {
+  @apply bg-canvas px-6 py-3 text-xs font-semibold text-muted;
+}
+
+.table td {
+  @apply border-t border-line px-6 py-4 text-muted;
+}
+
+.table .itemName {
+  @apply font-medium text-ink;
+}
+
+.table .quantity {
+  @apply font-semibold text-ink;
+}
+
+.goodStatus,
+.lowStatus {
+  @apply inline-flex rounded-full px-2.5 py-1 text-xs font-medium;
+}
+
+.goodStatus {
+  @apply bg-soft text-brand;
+}
+
+.lowStatus {
+  @apply bg-canvas text-ink;
+}
+
+.footer {
+  @apply mt-8 border-t border-line pt-5 text-xs text-muted;
+}
+
+@media (max-width: 639px) {
+  .header {
+    @apply min-h-16;
+  }
+
+  .content {
+    @apply pt-8;
+  }
+}

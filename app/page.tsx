@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="inventory-page">
@@ -28,9 +30,9 @@ export default function Home() {
             — all in one straightforward workspace.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/signin">
+            <Link className="button button-primary" href="/signin">
               Sign in <span aria-hidden="true">→</span>
-            </a>
+            </Link>
             <a className="button button-secondary" href="#about">
               Learn more <span aria-hidden="true">↓</span>
             </a>
